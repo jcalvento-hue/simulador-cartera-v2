@@ -70,7 +70,11 @@ def health():
 
 # Servir el frontend estático (si está en /static)
 static_dir = os.path.join(os.path.dirname(__file__), "static")
+quicknotes_dir = os.path.join(os.path.dirname(__file__), "routers", "quicknotes")
 if os.path.isdir(static_dir):
+    # Montar quicknotes desde routers/quicknotes/ antes del mount general
+    if os.path.isdir(quicknotes_dir):
+        app.mount("/static/quicknotes", StaticFiles(directory=quicknotes_dir), name="quicknotes")
     app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
     @app.get("/", include_in_schema=False)
