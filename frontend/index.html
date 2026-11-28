@@ -919,6 +919,7 @@ function Operar({ token, perfil }) {
   const [ratiosLoading, setRatiosLoading] = useState(false);
   const [quicknoteHtml, setQuicknoteHtml] = useState(null);
   const [quicknoteLoading, setQuicknoteLoading] = useState(false);
+  const [quicknotePopup, setQuicknotePopup] = useState(false);
   const chartRef = useRef(null);
   const chartInstanceRef = useRef(null);
   const chartZoomRef = useRef(null);
@@ -1339,7 +1340,7 @@ function Operar({ token, perfil }) {
               <tr
                 key={i.id}
                 className={`fila-instrumento ${seleccionado?.id === i.id ? "selected" : ""}`}
-                onClick={() => { setSeleccionado(i); setCantidad(""); setError(""); setPreview(null); setTabInstrumento("operar"); setRatiosFundamentales(null); setQuicknoteHtml(null); setQuicknoteLoading(false); }}
+                onClick={() => { setSeleccionado(i); setCantidad(""); setError(""); setPreview(null); setTabInstrumento("operar"); setRatiosFundamentales(null); setQuicknoteHtml(null); setQuicknoteLoading(false); setQuicknotePopup(false); }}
               >
                 <td><b>{i.ticker}</b></td>
                 <td style={{ color: "var(--gris)" }}>{i.nombre}</td>
@@ -1377,7 +1378,7 @@ function Operar({ token, perfil }) {
         }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ fontWeight: 700, fontSize: 15 }}>Orden — {seleccionado.ticker}</div>
-            <button onClick={() => { setSeleccionado(null); setCantidad(""); setError(""); setPreview(null); setTabInstrumento("operar"); setRatiosFundamentales(null); setQuicknoteHtml(null); setQuicknoteLoading(false); }}
+            <button onClick={() => { setSeleccionado(null); setCantidad(""); setError(""); setPreview(null); setTabInstrumento("operar"); setRatiosFundamentales(null); setQuicknoteHtml(null); setQuicknoteLoading(false); setQuicknotePopup(false); }}
               style={{ background: "none", border: "none", cursor: "pointer", fontSize: 18, color: "var(--gris)", lineHeight: 1 }}>✕</button>
           </div>
           <div style={{ fontSize: 13, color: "var(--gris)" }}>{seleccionado.nombre}</div>
@@ -1385,13 +1386,12 @@ function Operar({ token, perfil }) {
             <span style={{ fontSize: 13, marginLeft: 8 }} className={seleccionado.variacion_sesion_pct >= 0 ? "pos" : "neg"}>{fmtPct(seleccionado.variacion_sesion_pct)}</span>
           </div>
 
-          {/* Tabs Operar / Fundamentos */}
-          <div style={{ display: "flex", gap: 0, borderBottom: "1.5px solid #e5e7eb" }}>
-            {[{ key: "operar", label: "Operar" }, { key: "fundamentos", label: "Fundamentos" }, { key: "quicknote", label: "📊 QuickNote" }].map(({ key, label }) => (
+          {/* Tabs Operar / Fundamentos + botón QuickNote */}
+          <div style={{ display: "flex", gap: 0, borderBottom: "1.5px solid #e5e7eb", alignItems: "center" }}>
+            {[{ key: "operar", label: "Operar" }, { key: "fundamentos", label: "Fundamentos" }].map(({ key, label }) => (
               <button key={key} onClick={() => {
                 setTabInstrumento(key);
                 if (key === "fundamentos" && !ratiosFundamentales && !ratiosLoading) cargarRatios(seleccionado.id);
-                if (key === "quicknote" && !quicknoteHtml && !quicknoteLoading) cargarQuicknote(seleccionado.ticker);
               }} style={{
                 padding: "6px 14px",
                 fontSize: 12,
@@ -1404,6 +1404,22 @@ function Operar({ token, perfil }) {
                 marginBottom: -1.5,
               }}>{label}</button>
             ))}
+            <button onClick={() => {
+              if (!quicknoteHtml && !quicknoteLoading) cargarQuicknote(seleccionado.ticker);
+              setQuicknotePopup(true);
+            }} style={{
+              marginLeft: "auto",
+              padding: "4px 10px",
+              fontSize: 11,
+              fontWeight: 600,
+              border: "1.5px solid var(--azul)",
+              borderRadius: 6,
+              background: "var(--azul)",
+              color: "#fff",
+              cursor: "pointer",
+              marginBottom: 4,
+              marginRight: 2,
+            }}>📊 QuickNote</button>
           </div>
 
           {/* TAB: Operar */}
@@ -1630,29 +1646,50 @@ function Operar({ token, perfil }) {
             </div>
           )}
 
-          {/* TAB: QuickNote */}
-          {tabInstrumento === "quicknote" && (
-            <div style={{ marginTop: 8 }}>
-              {quicknoteLoading && (
-                <div style={{ padding: "32px 0", textAlign: "center", color: "var(--gris)", fontSize: 13 }}>
-                  <span className="spinner" /> Cargando QuickNote...
+          {/* Popup QuickNote fullscreen */}
+          {quicknotePopup && (
+            <div style={{
+              position: "fixed", inset: 0, zIndex: 9999,
+              background: "rgba(0,0,0,0.6)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+            }} onClick={() => setQuicknotePopup(false)}>
+              <div style={{
+                background: "#fff", borderRadius: 12,
+                width: "92vw", height: "90vh",
+                display: "flex", flexDirection: "column",
+                overflow: "hidden", boxShadow: "0 8px 40px rgba(0,0,0,.35)",
+              }} onClick={e => e.stopPropagation()}>
+                <div style={{
+                  display: "flex", alignItems: "center", justifyContent: "space-between",
+                  padding: "10px 16px", borderBottom: "1px solid #e5e7eb",
+                  background: "var(--azul)", color: "#fff",
+                }}>
+                  <span style={{ fontWeight: 700, fontSize: 14 }}>📊 QuickNote — {seleccionado.ticker}</span>
+                  <button onClick={() => setQuicknotePopup(false)} style={{
+                    background: "rgba(255,255,255,0.2)", border: "none", borderRadius: 6,
+                    color: "#fff", fontSize: 18, cursor: "pointer", padding: "2px 8px", lineHeight: 1,
+                  }}>✕</button>
                 </div>
-              )}
-              {!quicknoteLoading && quicknoteHtml && (
-                <iframe
-                  srcDoc={quicknoteHtml}
-                  style={{ width: "100%", height: 540, border: "none", borderRadius: 8, display: "block" }}
-                  title={`QuickNote ${seleccionado.ticker}`}
-                  sandbox="allow-scripts allow-same-origin"
-                />
-              )}
-              {!quicknoteLoading && !quicknoteHtml && (
-                <div style={{ padding: "32px 0", textAlign: "center", color: "var(--gris)", fontSize: 13 }}>
-                  <div style={{ fontSize: 28, marginBottom: 10 }}>📄</div>
-                  <div>QuickNote no disponible para <b>{seleccionado.ticker}</b></div>
-                  <div style={{ fontSize: 11, marginTop: 6 }}>El docente puede agregar análisis desde el panel de administración.</div>
-                </div>
-              )}
+                {quicknoteLoading && (
+                  <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--gris)", fontSize: 13 }}>
+                    <span className="spinner" /> Cargando QuickNote...
+                  </div>
+                )}
+                {!quicknoteLoading && quicknoteHtml && (
+                  <iframe
+                    srcDoc={quicknoteHtml}
+                    style={{ flex: 1, border: "none", display: "block", width: "100%" }}
+                    title={`QuickNote ${seleccionado.ticker}`}
+                    sandbox="allow-scripts allow-same-origin"
+                  />
+                )}
+                {!quicknoteLoading && !quicknoteHtml && (
+                  <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", color: "var(--gris)", fontSize: 13 }}>
+                    <div style={{ fontSize: 36, marginBottom: 12 }}>📄</div>
+                    <div>QuickNote no disponible para <b>{seleccionado.ticker}</b></div>
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>
