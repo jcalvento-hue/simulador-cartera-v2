@@ -1,0 +1,234 @@
+<title>YPFD · QuickNote</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+
+<style>
+:root {
+  --bg:      #faf9f6;
+  --bg2:     #f0ede6;
+  --fg:      #1a1814;
+  --fg2:     #4a4740;
+  --fg3:     #8a8680;
+  --accent:  #1a3a7a;
+  --accent2: #c8402a;
+  --rule:    #d8d4cc;
+  --green:   #1a6640;
+  --red:     #c8402a;
+  --amber:   #8a6010;
+  --card-bg: #ffffff;
+  --shadow:  0 1px 3px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.05);
+  --ff-head: 'Playfair Display', Georgia, serif;
+  --ff-body: 'Inter', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:     #15140f; --bg2:    #1e1c16; --fg:     #f0ede6;
+    --fg2:    #b0ac9e; --fg3:    #706c60; --accent: #4a7fd4;
+    --accent2:#e06040; --rule:   #2e2c24; --green:  #3a9960;
+    --red:    #e06040; --amber:  #c89040; --card-bg:#1e1c16;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:     #15140f; --bg2:    #1e1c16; --fg:     #f0ede6;
+  --fg2:    #b0ac9e; --fg3:    #706c60; --accent: #4a7fd4;
+  --accent2:#e06040; --rule:   #2e2c24; --green:  #3a9960;
+  --red:    #e06040; --amber:  #c89040; --card-bg:#1e1c16;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--ff-body);
+  font-size:14px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0;
+}
+.page{max-width:720px;margin:0 auto;padding-block:28px 48px}
+.header-band{
+  border-bottom:1.5px solid var(--rule);padding-bottom:10px;margin-bottom:10px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.header-left{display:flex;align-items:center;gap:10px}
+.logo-pill{background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+  letter-spacing:.08em;padding:3px 8px;border-radius:3px;flex-shrink:0}
+.doc-type{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.header-date{font-size:11px;color:var(--fg3);text-align:right;flex-shrink:0}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.headline{font-family:var(--ff-head);font-size:clamp(22px,4.5vw,32px);font-weight:800;
+  line-height:1.18;color:var(--fg);text-wrap:balance;margin-bottom:10px}
+.author-line{font-size:11.5px;color:var(--fg3);margin-bottom:20px}
+.author-line span{color:var(--fg2);font-weight:500}
+.rule{border:none;border-top:1.5px solid var(--rule);margin-block:20px}
+.body-text{font-size:13.5px;line-height:1.72;color:var(--fg2);margin-bottom:14px}
+.body-text strong{color:var(--fg);font-weight:600}
+.body-text em{font-style:normal;color:var(--accent2);font-weight:600}
+.section-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px}
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:20px}
+.kpi-card{background:var(--card-bg);border:1px solid var(--rule);border-radius:6px;
+  padding:12px 12px 10px;box-shadow:var(--shadow)}
+.kpi-label{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px}
+.kpi-val{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.kpi-sub{font-size:10px;color:var(--fg3);margin-top:3px}
+.up{color:var(--green)}.down{color:var(--red)}.neutral{color:var(--fg3)}.amber{color:var(--amber)}
+.metrics-wrap{overflow-x:auto;margin-bottom:6px}
+.metrics-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;min-width:380px}
+.metrics-table thead th{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--fg3);border-bottom:1.5px solid var(--rule);padding:6px 10px 7px;text-align:right;white-space:nowrap}
+.metrics-table thead th:first-child{text-align:left}
+.metrics-table tbody tr{border-bottom:1px solid var(--rule)}
+.metrics-table tbody tr:last-child{border-bottom:none}
+.metrics-table tbody td{padding:7px 10px;text-align:right;color:var(--fg2)}
+.metrics-table tbody td:first-child{text-align:left;font-weight:500;color:var(--fg)}
+.row-group td{background:var(--bg2);font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--fg3);padding:5px 10px}
+.concept-box{background:var(--card-bg);border:1px solid var(--rule);border-radius:6px;
+  padding:14px 16px;box-shadow:var(--shadow);margin-bottom:20px}
+.concept-box .concept-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:10px}
+.concept-row{display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1px solid var(--rule);padding:7px 0;font-size:12px}
+.concept-row:last-child{border-bottom:none}
+.concept-row span:first-child{color:var(--fg2);font-weight:500}
+.concept-row span:last-child{color:var(--fg);font-weight:600;text-align:right}
+.val-box{background:var(--accent);border-radius:6px;padding:18px 20px;color:#fff;margin-bottom:20px}
+.val-box-label{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.val-box-rec{display:inline-block;background:rgba(255,255,255,.18);border-radius:4px;
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 10px;margin-bottom:10px}
+.val-box-body{font-size:13px;line-height:1.6;opacity:.92;margin-bottom:14px}
+.val-box-params{display:flex;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+.val-param{display:flex;flex-direction:column;gap:2px}
+.val-param-label{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.val-param-val{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.disclaimer{font-size:10px;line-height:1.55;color:var(--fg3);border-top:1px solid var(--rule);padding-top:14px;margin-top:24px}
+@media(min-width:560px){.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
+</style>
+
+<div class="page">
+
+  <div class="header-band">
+    <div class="header-left">
+      <span class="logo-pill">Simulador · QuickNote</span>
+      <span class="doc-type">Renta Variable</span>
+    </div>
+    <div class="header-date">28 de noviembre de 2026</div>
+  </div>
+
+  <div class="eyebrow">YPFD · YPF S.A. · BCBA / NYSE</div>
+  <h1 class="headline">Vaca Muerta sigue acelerando pero la presión de tasas comprime el EBITDA</h1>
+  <div class="author-line">Resultados Q3 2026 · <span>Fuentes: Press Release YPF Q3 2026 · Bloomberg Línea</span></div>
+
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-label">EBITDA Q3</div>
+      <div class="kpi-val up">US$2.503M</div>
+      <div class="kpi-sub">+84% a/a · −11% t/t</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Shale oil</div>
+      <div class="kpi-val up">224k bpd</div>
+      <div class="kpi-sub">+32% a/a · ~245k actual</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Deuda neta/EBITDA</div>
+      <div class="kpi-val up">0,8x</div>
+      <div class="kpi-sub">vs 1,09x en Q2</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Capex Q3</div>
+      <div class="kpi-val neutral">US$1.287M</div>
+      <div class="kpi-sub">+26% a/a · 70% unconvencional</div>
+    </div>
+  </div>
+
+  <p class="body-text">
+    YPF cerró el tercer trimestre de 2026 con un <strong>EBITDA ajustado de US$2.503 millones</strong>, un 84% superior al mismo período del año anterior, impulsado por el fuerte avance en la producción de shale oil en Vaca Muerta. Sin embargo, la baja del 11% respecto al Q2 (US$2.804M) refleja la presión de <em>precios internos más bajos</em> y el efecto estacional en los costos operativos.
+  </p>
+  <p class="body-text">
+    El motor del trimestre fue la producción no convencional. La producción de <strong>shale oil alcanzó 224.000 barriles por día</strong>, con un crecimiento interanual del 32%. Para fin de año, la compañía mantiene su meta de 250.000 bpd. Las inversiones del trimestre fueron de US$1.287 millones (+26% a/a), con el 70% destinado a activos unconventional. Este modelo de reinversión intensiva de capital es clave para el crecimiento a largo plazo, pero exige <em>flujo de caja libre positivo sostenido</em> para validar la tesis de inversión.
+  </p>
+  <p class="body-text">
+    En cuanto al <strong>apalancamiento</strong>, YPF mejoró notablemente su posición: la relación deuda neta/EBITDA cayó a 0,8x desde 1,09x en Q2, reflejando la generación de caja del período. El riesgo regulatorio y el rol estatal en la compañía (el Estado argentino controla el 51%) son factores que el inversor debe incorporar en su análisis de riesgo.
+  </p>
+
+  <hr class="rule">
+
+  <div class="two-col">
+    <div>
+      <div class="section-label">Métricas operativas Q3 2026</div>
+      <div class="metrics-wrap">
+        <table class="metrics-table">
+          <thead>
+            <tr><th>Ítem</th><th>Q3 2026</th><th>vs Q2 2026</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-group"><td colspan="3">Producción</td></tr>
+            <tr><td>Shale oil</td><td class="up">224k bpd</td><td>creciendo</td></tr>
+            <tr><td>Meta fin de año</td><td>250k bpd</td><td>—</td></tr>
+            <tr class="row-group"><td colspan="3">Financiero</td></tr>
+            <tr><td>EBITDA ajustado</td><td class="up">US$2.503M</td><td class="down">−11%</td></tr>
+            <tr><td>EBITDA vs a/a</td><td class="up">+84%</td><td>—</td></tr>
+            <tr><td>Capex Q3</td><td>US$1.287M</td><td class="up">+26% a/a</td></tr>
+            <tr><td>% unconvencional</td><td>70%</td><td>—</td></tr>
+            <tr class="row-group"><td colspan="3">Deuda</td></tr>
+            <tr><td>Deuda neta/EBITDA</td><td class="up">0,8x</td><td class="up">↓ 1,09x</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:10px;color:var(--fg3);margin-top:4px">Fuente: Press Release Q3 2026 YPF S.A.</p>
+    </div>
+
+    <div>
+      <div class="section-label">Concepto clave: FCL y Apalancamiento</div>
+      <div class="concept-box">
+        <div class="concept-title">Marco pedagógico — Oil &amp; Gas</div>
+        <div class="concept-row">
+          <span>EBITDA</span>
+          <span>Resultado operativo + amortizaciones</span>
+        </div>
+        <div class="concept-row">
+          <span>Capex intensivo</span>
+          <span>Inversión para crecer producción</span>
+        </div>
+        <div class="concept-row">
+          <span>Deuda neta / EBITDA</span>
+          <span>Años para repagar deuda con EBITDA</span>
+        </div>
+        <div class="concept-row">
+          <span>Riesgo regulatorio</span>
+          <span>Estado controla 51% de la compañía</span>
+        </div>
+        <div class="concept-row">
+          <span>Shale oil</span>
+          <span>Producción no convencional (Vaca Muerta)</span>
+        </div>
+        <div class="concept-row">
+          <span>FCL = EBITDA − Capex − Intereses</span>
+          <span>Caja real generada</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="val-box">
+    <div class="val-box-label">Perspectiva — Concepto pedagógico</div>
+    <div class="val-box-rec">Tesis de crecimiento — alto capex, mejora de apalancamiento</div>
+    <div class="val-box-body">
+      YPF es un caso paradigmático de empresa intensiva en capital en un sector extractivo. La tesis de largo plazo descansa en que Vaca Muerta tiene recursos suficientes para sostener el crecimiento de producción por más de una década. El desafío: transformar ese EBITDA creciente en flujo de caja libre positivo, luego de descontar las elevadas inversiones (capex) y el servicio de deuda. La mejora en la relación deuda/EBITDA (1,09x → 0,8x) es una señal positiva. El riesgo diferencial respecto a un E&P privado: la intervención estatal en decisiones de precio, distribución y política de dividendos.
+    </div>
+    <div class="val-box-params">
+      <div class="val-param"><span class="val-param-label">EBITDA Q3</span><span class="val-param-val">US$2.503M</span></div>
+      <div class="val-param"><span class="val-param-label">Var. a/a</span><span class="val-param-val">+84%</span></div>
+      <div class="val-param"><span class="val-param-label">Deuda/EBITDA</span><span class="val-param-val">0,8x</span></div>
+      <div class="val-param"><span class="val-param-label">Shale oil</span><span class="val-param-val">224k bpd</span></div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    Este QuickNote es material educativo elaborado con datos públicos para el Simulador de Cartera FCE-UNICEN. No constituye asesoramiento de inversión. Fuentes: Informe de Resultados Q3 2026 YPF S.A. · Bloomberg Línea (nov 2026).
+  </div>
+
+</div>

@@ -1,0 +1,246 @@
+<title>FCI Money Market · QuickNote</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+
+<style>
+:root {
+  --bg:#faf9f6;--bg2:#f0ede6;--fg:#1a1814;--fg2:#4a4740;--fg3:#8a8680;
+  --accent:#1a3a7a;--accent2:#c8402a;--rule:#d8d4cc;--green:#1a6640;--red:#c8402a;
+  --amber:#8a6010;--card-bg:#ffffff;--shadow:0 1px 3px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.05);
+  --ff-head:'Playfair Display',Georgia,serif;--ff-body:'Inter',system-ui,sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15140f;--bg2:#1e1c16;--fg:#f0ede6;--fg2:#b0ac9e;--fg3:#706c60;
+  --accent:#4a7fd4;--accent2:#e06040;--rule:#2e2c24;--green:#3a9960;--red:#e06040;
+  --amber:#c89040;--card-bg:#1e1c16;color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#15140f;--bg2:#1e1c16;--fg:#f0ede6;--fg2:#b0ac9e;--fg3:#706c60;
+  --accent:#4a7fd4;--accent2:#e06040;--rule:#2e2c24;--green:#3a9960;--red:#e06040;
+  --amber:#c89040;--card-bg:#1e1c16;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--ff-body);font-size:14px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0;}
+.page{max-width:720px;margin:0 auto;padding-block:28px 48px}
+.header-band{border-bottom:1.5px solid var(--rule);padding-bottom:10px;margin-bottom:10px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.header-left{display:flex;align-items:center;gap:10px}
+.logo-pill{background:var(--accent);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:3px;flex-shrink:0}
+.doc-type{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.header-date{font-size:11px;color:var(--fg3);text-align:right;flex-shrink:0}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.headline{font-family:var(--ff-head);font-size:clamp(22px,4.5vw,32px);font-weight:800;line-height:1.18;color:var(--fg);text-wrap:balance;margin-bottom:10px}
+.author-line{font-size:11.5px;color:var(--fg3);margin-bottom:20px}
+.author-line span{color:var(--fg2);font-weight:500}
+.rule{border:none;border-top:1.5px solid var(--rule);margin-block:20px}
+.body-text{font-size:13.5px;line-height:1.72;color:var(--fg2);margin-bottom:14px}
+.body-text strong{color:var(--fg);font-weight:600}
+.body-text em{font-style:normal;color:var(--accent2);font-weight:600}
+.section-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px}
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:20px}
+.kpi-card{background:var(--card-bg);border:1px solid var(--rule);border-radius:6px;padding:12px 12px 10px;box-shadow:var(--shadow)}
+.kpi-label{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px}
+.kpi-val{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.kpi-sub{font-size:10px;color:var(--fg3);margin-top:3px}
+.up{color:var(--green)}.down{color:var(--red)}.neutral{color:var(--fg3)}.amber{color:var(--amber)}
+.metrics-wrap{overflow-x:auto;margin-bottom:6px}
+.metrics-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;min-width:380px}
+.metrics-table thead th{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--fg3);border-bottom:1.5px solid var(--rule);padding:6px 10px 7px;text-align:right;white-space:nowrap}
+.metrics-table thead th:first-child{text-align:left}
+.metrics-table tbody tr{border-bottom:1px solid var(--rule)}
+.metrics-table tbody tr:last-child{border-bottom:none}
+.metrics-table tbody td{padding:7px 10px;text-align:right;color:var(--fg2)}
+.metrics-table tbody td:first-child{text-align:left;font-weight:500;color:var(--fg)}
+.val-box{background:var(--accent);border-radius:6px;padding:18px 20px;color:#fff;margin-bottom:20px}
+.val-box-label{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.val-box-rec{display:inline-block;background:rgba(255,255,255,.18);border-radius:4px;
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;margin-bottom:10px}
+.val-box-body{font-size:13px;line-height:1.6;opacity:.92;margin-bottom:14px}
+.val-box-params{display:flex;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+.val-param{display:flex;flex-direction:column;gap:2px}
+.val-param-label{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.val-param-val{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.disclaimer{font-size:10px;line-height:1.55;color:var(--fg3);border-top:1px solid var(--rule);padding-top:14px;margin-top:24px}
+/* Tabla fondos */
+.funds-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:6px}
+.funds-table thead th{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--fg3);border-bottom:1.5px solid var(--rule);padding:6px 10px 7px;text-align:right;white-space:nowrap}
+.funds-table thead th:first-child{text-align:left}
+.funds-table tbody tr{border-bottom:1px solid var(--rule)}
+.funds-table tbody tr:last-child{border-bottom:none}
+.funds-table tbody td{padding:7px 10px;text-align:right;color:var(--fg2)}
+.funds-table tbody td:first-child{text-align:left;font-weight:500;color:var(--fg)}
+.rank-1{color:var(--green);font-weight:700}
+</style>
+
+<div class="page">
+
+  <div class="header-band">
+    <div class="header-left">
+      <span class="logo-pill">Simulador · QuickNote</span>
+      <span class="doc-type">Renta Fija</span>
+    </div>
+    <div class="header-date">28 de noviembre de 2026</div>
+  </div>
+
+  <div class="eyebrow">FCI Money Market · Fondo Común de Inversión en Pesos · T+0</div>
+  <h1 class="headline">El colchón del inversor: el money market como benchmark de liquidez en pesos</h1>
+  <div class="author-line">Datos al 3 de noviembre de 2026 · <span>Fuentes: Cafci · Bloomberg · Gestoras informantes</span></div>
+
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-label">TNA promedio sector</div>
+      <div class="kpi-val neutral">18,61%</div>
+      <div class="kpi-sub">60 fondos</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">TNA líder (Adcap)</div>
+      <div class="kpi-val up">21,54%</div>
+      <div class="kpi-sub">Ahorro Dinámico</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Rend. diario</div>
+      <div class="kpi-val up">$510</div>
+      <div class="kpi-sub">por $1.000.000 (prom.)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Rend. semanal</div>
+      <div class="kpi-val up">$3.569</div>
+      <div class="kpi-sub">por $1.000.000 (prom.)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Rescate</div>
+      <div class="kpi-val up">T+0</div>
+      <div class="kpi-sub">mismo día hábil</div>
+    </div>
+  </div>
+
+  <p class="body-text">
+    Un <strong>Fondo Común de Inversión Money Market</strong> es un vehículo de inversión colectiva que invierte en instrumentos de muy corto plazo y alta liquidez: cuentas remuneradas bancarias, plazos fijos precancelables y cauciones bursátiles. Su cuotaparte se actualiza diariamente y el rescate es <em>T+0</em> (disponible el mismo día hábil), lo que lo convierte en la alternativa más líquida a tener el dinero inmovilizado en una cuenta corriente sin rendimiento. No tiene mínimo de permanencia ni penalidad por rescate anticipado.
+  </p>
+  <p class="body-text">
+    La función pedagógica clave del money market es servir como <strong>benchmark de liquidez</strong> o tasa de referencia del "cash". Cualquier inversor que evalúa una oportunidad de inversión en pesos debe comparar su retorno esperado con la TNA del money market: si no supera ese umbral, no vale la pena asumir el riesgo adicional. Con un promedio sectorial de 18,61% TNA, el <em>costo de oportunidad</em> de tener plata "parada" es claro y cuantificable.
+  </p>
+  <p class="body-text">
+    La <strong>dispersión entre fondos</strong> es significativa: el Adcap Ahorro Dinámico rinde 21,54% TNA (un 16% más que el promedio sectorial), lo que representa $561 adicionales por día por cada $1.000.000 invertido frente al promedio. Esta dispersión enseña que, incluso dentro del instrumento más líquido, la selección del fondo importa. Los fondos con mayor rendimiento suelen estar concentrados en cauciones bursátiles, que capturan tasas más altas del mercado de dinero interbancario.
+  </p>
+
+  <hr class="rule">
+  <div class="section-label">Fondos líderes por TNA (nov 2026)</div>
+  <div class="metrics-wrap">
+    <table class="funds-table">
+      <thead>
+        <tr>
+          <th>Fondo</th>
+          <th>TNA</th>
+          <th>Rend. diario / $1M</th>
+          <th>Rend. semanal / $1M</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="rank-1">Adcap Ahorro Dinámico</td>
+          <td class="rank-1">21,54%</td>
+          <td>$590</td>
+          <td>$4.131</td>
+        </tr>
+        <tr>
+          <td>Único Liquidez Pesos</td>
+          <td>21,30%</td>
+          <td>$584</td>
+          <td>$4.085</td>
+        </tr>
+        <tr>
+          <td>BAVSA Ahorro</td>
+          <td>21,25%</td>
+          <td>$582</td>
+          <td>$4.076</td>
+        </tr>
+        <tr>
+          <td>Pellegrini</td>
+          <td>21,11%</td>
+          <td>$578</td>
+          <td>$4.050</td>
+        </tr>
+        <tr>
+          <td style="color:var(--fg3);font-style:italic">Promedio sector (60 fondos)</td>
+          <td style="color:var(--fg3)">18,61%</td>
+          <td style="color:var(--fg3)">$510</td>
+          <td style="color:var(--fg3)">$3.569</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="rule">
+  <div class="section-label">Conceptos clave</div>
+  <div class="metrics-wrap">
+    <table class="metrics-table">
+      <thead>
+        <tr>
+          <th>Término</th>
+          <th>Definición breve</th>
+          <th>Referencia actual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>TNA (Tasa Nominal Anual)</td>
+          <td style="text-align:left;color:var(--fg2)">Base de cálculo del rendimiento; no incluye capitalización de intereses</td>
+          <td>18,61% prom. / 21,54% líder</td>
+        </tr>
+        <tr>
+          <td>T+0</td>
+          <td style="text-align:left;color:var(--fg2)">Acreditación del rescate el mismo día hábil en que se solicita</td>
+          <td>Disponible en todos los fondos MM</td>
+        </tr>
+        <tr>
+          <td>Costo de oportunidad</td>
+          <td style="text-align:left;color:var(--fg2)">Rendimiento sacrificado al mantener el dinero sin invertir</td>
+          <td>18,61% TNA vs cuenta corriente 0%</td>
+        </tr>
+        <tr>
+          <td>Caución bursátil</td>
+          <td style="text-align:left;color:var(--fg2)">Préstamo de corto plazo garantizado con títulos valores; alta liquidez y tasa</td>
+          <td>Principal activo de los fondos líderes</td>
+        </tr>
+        <tr>
+          <td>Benchmark de liquidez</td>
+          <td style="text-align:left;color:var(--fg2)">Tasa mínima que debe superar cualquier inversión para justificar su riesgo</td>
+          <td>~18,6-21,5% TNA</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="rule">
+
+  <div class="val-box">
+    <div class="val-box-label">Perspectiva pedagógica</div>
+    <div class="val-box-rec">Liquidez · benchmark de cash · costo de oportunidad</div>
+    <div class="val-box-body">
+      El FCI money market es el punto de partida de cualquier análisis de portafolio: define el piso de rendimiento que todo instrumento debe superar para justificar su mayor riesgo o menor liquidez. Con 18,6-21,5% TNA en noviembre de 2026, el inversor exige que una LECAP, un bono CER o una acción ofrezcan al menos ese retorno ajustado por riesgo. La dispersión entre fondos (~3 pp) enseña que incluso en el instrumento más conservador, la selección activa genera valor.
+    </div>
+    <div class="val-box-params">
+      <div class="val-param">
+        <div class="val-param-label">TNA promedio</div>
+        <div class="val-param-val">18,61%</div>
+      </div>
+      <div class="val-param">
+        <div class="val-param-label">TNA líder</div>
+        <div class="val-param-val">21,54%</div>
+      </div>
+      <div class="val-param">
+        <div class="val-param-label">Rescate</div>
+        <div class="val-param-val">T+0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Solo con fines educativos.</strong> Este QuickNote es material de apoyo para el Simulador de Cartera FCE-UNICEN y no constituye asesoramiento financiero ni recomendación de inversión. Los rendimientos de los FCI son variables y no garantizan performance futura. Las tasas varían diariamente según las condiciones del mercado monetario. Los fondos de money market no están garantizados por el SEDESA. Consultá a un asesor financiero habilitado antes de tomar decisiones de inversión.
+  </div>
+
+</div>

@@ -1,0 +1,320 @@
+<title>GGAL · QuickNote</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+
+<style>
+:root {
+  --bg:      #faf9f6;
+  --bg2:     #f0ede6;
+  --fg:      #1a1814;
+  --fg2:     #4a4740;
+  --fg3:     #8a8680;
+  --accent:  #1a3a7a;
+  --accent2: #c8402a;
+  --rule:    #d8d4cc;
+  --green:   #1a6640;
+  --red:     #c8402a;
+  --amber:   #8a6010;
+  --card-bg: #ffffff;
+  --shadow:  0 1px 3px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.05);
+  --ff-head: 'Playfair Display', Georgia, serif;
+  --ff-body: 'Inter', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:     #15140f; --bg2:    #1e1c16; --fg:     #f0ede6;
+    --fg2:    #b0ac9e; --fg3:    #706c60; --accent: #4a7fd4;
+    --accent2:#e06040; --rule:   #2e2c24; --green:  #3a9960;
+    --red:    #e06040; --amber:  #c89040; --card-bg:#1e1c16;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:     #15140f; --bg2:    #1e1c16; --fg:     #f0ede6;
+  --fg2:    #b0ac9e; --fg3:    #706c60; --accent: #4a7fd4;
+  --accent2:#e06040; --rule:   #2e2c24; --green:  #3a9960;
+  --red:    #e06040; --amber:  #c89040; --card-bg:#1e1c16;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--ff-body);
+  font-size:14px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0;
+}
+.page{max-width:720px;margin:0 auto;padding-block:28px 48px}
+
+/* HEADER */
+.header-band{
+  border-bottom:1.5px solid var(--rule);padding-bottom:10px;margin-bottom:10px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.header-left{display:flex;align-items:center;gap:10px}
+.logo-pill{background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+  letter-spacing:.08em;padding:3px 8px;border-radius:3px;flex-shrink:0}
+.doc-type{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.header-date{font-size:11px;color:var(--fg3);text-align:right;flex-shrink:0}
+
+/* EYEBROW / HEADLINE */
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.headline{font-family:var(--ff-head);font-size:clamp(22px,4.5vw,32px);font-weight:800;
+  line-height:1.18;color:var(--fg);text-wrap:balance;margin-bottom:10px}
+.author-line{font-size:11.5px;color:var(--fg3);margin-bottom:20px}
+.author-line span{color:var(--fg2);font-weight:500}
+
+/* RULES */
+.rule{border:none;border-top:1.5px solid var(--rule);margin-block:20px}
+
+/* BODY */
+.body-text{font-size:13.5px;line-height:1.72;color:var(--fg2);margin-bottom:14px}
+.body-text strong{color:var(--fg);font-weight:600}
+.body-text em{font-style:normal;color:var(--accent2);font-weight:600}
+
+/* SECTION LABEL */
+.section-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px}
+
+/* KPI STRIP */
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:20px}
+.kpi-card{background:var(--card-bg);border:1px solid var(--rule);border-radius:6px;
+  padding:12px 12px 10px;box-shadow:var(--shadow)}
+.kpi-label{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px}
+.kpi-val{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.kpi-sub{font-size:10px;color:var(--fg3);margin-top:3px}
+.up{color:var(--green)}.down{color:var(--red)}.neutral{color:var(--fg3)}.amber{color:var(--amber)}
+
+/* METRICS TABLE */
+.metrics-wrap{overflow-x:auto;margin-bottom:6px}
+.metrics-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;min-width:380px}
+.metrics-table thead th{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--fg3);border-bottom:1.5px solid var(--rule);padding:6px 10px 7px;text-align:right;white-space:nowrap}
+.metrics-table thead th:first-child{text-align:left}
+.metrics-table tbody tr{border-bottom:1px solid var(--rule)}
+.metrics-table tbody tr:last-child{border-bottom:none}
+.metrics-table tbody td{padding:7px 10px;text-align:right;color:var(--fg2)}
+.metrics-table tbody td:first-child{text-align:left;font-weight:500;color:var(--fg)}
+.row-group td{background:var(--bg2);font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--fg3);padding:5px 10px}
+
+/* CHART BOX */
+.chart-box{background:var(--card-bg);border:1px solid var(--rule);border-radius:6px;
+  padding:14px;box-shadow:var(--shadow);margin-bottom:20px}
+.chart-title{font-size:11px;font-weight:600;color:var(--fg2);margin-bottom:1px}
+.chart-subtitle{font-size:10px;color:var(--fg3);margin-bottom:10px}
+.chart-legend{font-size:10px;color:var(--fg3);margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+
+/* VALUATION BOX */
+.val-box{background:var(--accent);border-radius:6px;padding:18px 20px;color:#fff;margin-bottom:20px}
+.val-box-label{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.val-box-rec{display:inline-block;background:rgba(255,255,255,.18);border-radius:4px;
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 10px;margin-bottom:10px}
+.val-box-body{font-size:13px;line-height:1.6;opacity:.92;margin-bottom:14px}
+.val-box-params{display:flex;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+.val-param{display:flex;flex-direction:column;gap:2px}
+.val-param-label{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.val-param-val{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* DISCLAIMER */
+.disclaimer{font-size:10px;line-height:1.55;color:var(--fg3);border-top:1px solid var(--rule);padding-top:14px;margin-top:24px}
+
+/* TWO-COL */
+@media(min-width:560px){.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
+</style>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header-band">
+    <div class="header-left">
+      <span class="logo-pill">Simulador · QuickNote</span>
+      <span class="doc-type">Renta Variable</span>
+    </div>
+    <div class="header-date">28 de noviembre de 2026</div>
+  </div>
+
+  <!-- HEADLINE -->
+  <div class="eyebrow">GGAL · Grupo Financiero Galicia · BCBA / NASDAQ</div>
+  <h1 class="headline">Márgenes bajo presión en la baja de tasas, pero el balance sigue sólido</h1>
+  <div class="author-line">Resultados 3T26 · <span>Fuentes: Press Release GFGSA · Bloomberg · companiesmarketcap.com</span></div>
+
+  <!-- KPI STRIP -->
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-label">ROE 3T26</div>
+      <div class="kpi-val amber">9,3%</div>
+      <div class="kpi-sub">vs 11,3% en 2T26</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Utilidad neta</div>
+      <div class="kpi-val up">$229 B</div>
+      <div class="kpi-sub">−16% t/t · +296% a/a</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">NPL</div>
+      <div class="kpi-val up">9,7%</div>
+      <div class="kpi-sub">↓ desde 10,6% en 2T26</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">P/BV actual</div>
+      <div class="kpi-val neutral">0,77x</div>
+      <div class="kpi-sub">nov 2026</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Precio objetivo</div>
+      <div class="kpi-val up">US$59</div>
+      <div class="kpi-sub">consenso · +68% upside</div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <p class="body-text">
+    Galicia reportó su tercer trimestre con una <strong>utilidad neta de $229.000 millones</strong>, un 16% por debajo del 2T26 pero un 296% superior al mismo período del año anterior. La caída trimestral responde a la <em>compresión de márgenes</em> en el contexto de baja de tasas: el margen financiero pasó de 17,9% a 14,4%, y el resultado por instrumentos financieros cayó 71% frente al trimestre previo.
+  </p>
+  <p class="body-text">
+    La contracara positiva: la <strong>calidad de cartera mejoró</strong>. La mora (NPL) cayó del 10,6% al 9,7%, señal de que el ciclo de deterioro crediticio podría haber alcanzado su pico. El ratio de capital del banco (Tier 1 25,6%) muestra una posición sólida para absorber eventuales pérdidas adicionales y financiar el crecimiento del crédito real.
+  </p>
+  <p class="body-text">
+    En valuación, Galicia cotiza a <strong>0,77x su valor libro</strong> — por debajo de la mediana histórica de 1,0x (2015–2026). El consenso de analistas fija un precio objetivo de <strong>US$59</strong>, con un upside implícito del 68% desde los niveles de octubre de 2026. UBS BB recortó su objetivo de US$60 a US$45 (neutral), alineándose con la cautela de corto plazo sobre márgenes.
+  </p>
+
+  <hr class="rule">
+
+  <!-- METRICS TABLE + CHART -->
+  <div class="two-col">
+    <div>
+      <div class="section-label">Estado de resultados resumido</div>
+      <div class="metrics-wrap">
+        <table class="metrics-table">
+          <thead>
+            <tr><th>Ítem</th><th>3T26</th><th>2T26</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-group"><td colspan="3">Resultados ($ miles de millones)</td></tr>
+            <tr><td>Result. neto intereses</td><td class="down">1.534</td><td>1.766</td></tr>
+            <tr><td>Result. inst. financieros</td><td class="down">92</td><td>322</td></tr>
+            <tr><td>Comisiones (servicios)</td><td>482</td><td>486</td></tr>
+            <tr><td>Utilidad neta</td><td class="down">229</td><td>273</td></tr>
+            <tr class="row-group"><td colspan="3">Ratios clave</td></tr>
+            <tr><td>ROE</td><td class="amber">9,3%</td><td class="up">11,3%</td></tr>
+            <tr><td>Margen financiero</td><td class="amber">14,4%</td><td class="up">17,9%</td></tr>
+            <tr><td>Eficiencia</td><td class="down">39,4%</td><td class="up">35,0%</td></tr>
+            <tr><td>NPL</td><td class="up">9,7%</td><td class="down">10,6%</td></tr>
+            <tr><td>Capital (banco Tier 1)</td><td>25,6%</td><td>25,9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:10px;color:var(--fg3);margin-top:4px">Cifras en $ millones constantes. Fuente: Press Release 3T26 GFGSA.</p>
+    </div>
+
+    <!-- P/BV CHART -->
+    <div>
+      <div class="section-label">P/BV histórico — GGAL</div>
+      <div class="chart-box">
+        <div class="chart-title">Precio / Valor Libro</div>
+        <div class="chart-subtitle">Cierre anual 2015–2026 · companiesmarketcap.com</div>
+        <canvas id="pbvChart" style="height:150px;max-height:150px"></canvas>
+        <div class="chart-legend">
+          <span><span class="legend-dot" style="background:var(--accent)"></span>P/BV GGAL</span>
+          <span><span style="display:inline-block;width:14px;height:2px;background:var(--accent2);border-radius:2px;vertical-align:middle;margin-right:4px"></span>Mediana 1,0x</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- VALUATION -->
+  <div class="val-box">
+    <div class="val-box-label">Valuación — Perspectiva del Analista</div>
+    <div class="val-box-rec">Neutral — pendiente de recuperación de márgenes</div>
+    <div class="val-box-body">
+      GGAL cotiza con descuento respecto a su valor libro (0,77x) y al promedio histórico. La tesis positiva de largo plazo — crecimiento del crédito real, mejora de mora, expansión de Naranja X — sigue intacta. El riesgo de corto plazo es la compresión de márgenes que acompaña la baja de tasas. El punto de inflexión a monitorear: que el ROE supere el 12% en forma sostenida. Consenso de precio objetivo en US$59 implica un upside del 68%, aunque UBS BB es más cauto en US$45 (neutral).
+    </div>
+    <div class="val-box-params">
+      <div class="val-param"><span class="val-param-label">P/BV actual</span><span class="val-param-val">0,77x</span></div>
+      <div class="val-param"><span class="val-param-label">Mediana hist.</span><span class="val-param-val">1,0x</span></div>
+      <div class="val-param"><span class="val-param-label">Precio obj. consenso</span><span class="val-param-val">US$59</span></div>
+      <div class="val-param"><span class="val-param-label">Upside implícito</span><span class="val-param-val">+68%</span></div>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    Este QuickNote es material educativo elaborado con datos públicos para el Simulador de Cartera FCE-UNICEN. No constituye asesoramiento de inversión. Fuentes: Informe de Resultados 3T26 GFGSA (noviembre 2026) · Bloomberg Línea (oct 2026) · companiesmarketcap.com.
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+(function(){
+  // Datos reales GGAL P/BV cierre anual (companiesmarketcap.com)
+  const years = ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'];
+  const pbv   = [3.30,  1.21,  2.62,  1.55,  1.09,  0.65,  0.49,  0.31,  1.18,  1.41,  1.62,  0.77];
+  const median = 1.0;
+
+  const isDark = () =>
+    document.documentElement.getAttribute('data-theme')==='dark'||
+    (!document.documentElement.getAttribute('data-theme')&&
+     window.matchMedia('(prefers-color-scheme:dark)').matches);
+
+  function colors(){
+    const d=isDark();
+    return{
+      line: d?'#6a9fd4':'#1a3a7a',
+      fill: d?'rgba(106,159,212,.12)':'rgba(26,58,122,.08)',
+      dot:  d?'#6a9fd4':'#1a3a7a',
+      grid: d?'rgba(255,255,255,.07)':'rgba(0,0,0,.07)',
+      tick: d?'#706c60':'#8a8680',
+      med:  d?'#e06040':'#c8402a',
+    };
+  }
+
+  const medianPlugin={
+    id:'medianLine',
+    afterDraw(chart){
+      const{ctx:cx,chartArea:{left,right},scales:{y}}=chart;
+      const yPos=y.getPixelForValue(median);
+      cx.save();cx.setLineDash([4,3]);
+      cx.strokeStyle=isDark()?'#e06040':'#c8402a';
+      cx.lineWidth=1.5;cx.beginPath();
+      cx.moveTo(left,yPos);cx.lineTo(right,yPos);
+      cx.stroke();cx.restore();
+    }
+  };
+
+  const c=colors();
+  const chart=new Chart(document.getElementById('pbvChart').getContext('2d'),{
+    type:'line',plugins:[medianPlugin],
+    data:{labels:years,datasets:[{
+      data:pbv,borderColor:c.line,backgroundColor:c.fill,
+      fill:true,tension:.35,pointRadius:3,
+      pointBackgroundColor:c.dot,pointBorderColor:'transparent',borderWidth:2.5
+    }]},
+    options:{
+      responsive:true,maintainAspectRatio:false,animation:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`P/BV: ${ctx.parsed.y.toFixed(2)}x`}}},
+      scales:{
+        x:{grid:{color:c.grid},ticks:{color:c.tick,font:{size:10},maxRotation:0}},
+        y:{min:0,max:4,grid:{color:c.grid},
+          ticks:{color:c.tick,font:{size:10},callback:v=>v.toFixed(1)+'x',stepSize:.5}}
+      }
+    }
+  });
+
+  window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{
+    const c2=colors();
+    chart.data.datasets[0].borderColor=c2.line;
+    chart.data.datasets[0].backgroundColor=c2.fill;
+    chart.data.datasets[0].pointBackgroundColor=c2.dot;
+    chart.options.scales.x.grid.color=c2.grid;
+    chart.options.scales.x.ticks.color=c2.tick;
+    chart.options.scales.y.grid.color=c2.grid;
+    chart.options.scales.y.ticks.color=c2.tick;
+    chart.update();
+  });
+})();
+</script>

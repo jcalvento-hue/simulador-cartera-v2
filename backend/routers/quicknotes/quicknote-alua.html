@@ -1,0 +1,233 @@
+<title>ALUA · QuickNote</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+
+<style>
+:root {
+  --bg:      #faf9f6;
+  --bg2:     #f0ede6;
+  --fg:      #1a1814;
+  --fg2:     #4a4740;
+  --fg3:     #8a8680;
+  --accent:  #1a3a7a;
+  --accent2: #c8402a;
+  --rule:    #d8d4cc;
+  --green:   #1a6640;
+  --red:     #c8402a;
+  --amber:   #8a6010;
+  --card-bg: #ffffff;
+  --shadow:  0 1px 3px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.05);
+  --ff-head: 'Playfair Display', Georgia, serif;
+  --ff-body: 'Inter', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:     #15140f; --bg2:    #1e1c16; --fg:     #f0ede6;
+    --fg2:    #b0ac9e; --fg3:    #706c60; --accent: #4a7fd4;
+    --accent2:#e06040; --rule:   #2e2c24; --green:  #3a9960;
+    --red:    #e06040; --amber:  #c89040; --card-bg:#1e1c16;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:     #15140f; --bg2:    #1e1c16; --fg:     #f0ede6;
+  --fg2:    #b0ac9e; --fg3:    #706c60; --accent: #4a7fd4;
+  --accent2:#e06040; --rule:   #2e2c24; --green:  #3a9960;
+  --red:    #e06040; --amber:  #c89040; --card-bg:#1e1c16;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--ff-body);
+  font-size:14px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0;
+}
+.page{max-width:720px;margin:0 auto;padding-block:28px 48px}
+.header-band{
+  border-bottom:1.5px solid var(--rule);padding-bottom:10px;margin-bottom:10px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.header-left{display:flex;align-items:center;gap:10px}
+.logo-pill{background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+  letter-spacing:.08em;padding:3px 8px;border-radius:3px;flex-shrink:0}
+.doc-type{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.header-date{font-size:11px;color:var(--fg3);text-align:right;flex-shrink:0}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.headline{font-family:var(--ff-head);font-size:clamp(22px,4.5vw,32px);font-weight:800;
+  line-height:1.18;color:var(--fg);text-wrap:balance;margin-bottom:10px}
+.author-line{font-size:11.5px;color:var(--fg3);margin-bottom:20px}
+.author-line span{color:var(--fg2);font-weight:500}
+.rule{border:none;border-top:1.5px solid var(--rule);margin-block:20px}
+.body-text{font-size:13.5px;line-height:1.72;color:var(--fg2);margin-bottom:14px}
+.body-text strong{color:var(--fg);font-weight:600}
+.body-text em{font-style:normal;color:var(--accent2);font-weight:600}
+.section-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px}
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:20px}
+.kpi-card{background:var(--card-bg);border:1px solid var(--rule);border-radius:6px;
+  padding:12px 12px 10px;box-shadow:var(--shadow)}
+.kpi-label{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px}
+.kpi-val{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.kpi-sub{font-size:10px;color:var(--fg3);margin-top:3px}
+.up{color:var(--green)}.down{color:var(--red)}.neutral{color:var(--fg3)}.amber{color:var(--amber)}
+.metrics-wrap{overflow-x:auto;margin-bottom:6px}
+.metrics-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;min-width:380px}
+.metrics-table thead th{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--fg3);border-bottom:1.5px solid var(--rule);padding:6px 10px 7px;text-align:right;white-space:nowrap}
+.metrics-table thead th:first-child{text-align:left}
+.metrics-table tbody tr{border-bottom:1px solid var(--rule)}
+.metrics-table tbody tr:last-child{border-bottom:none}
+.metrics-table tbody td{padding:7px 10px;text-align:right;color:var(--fg2)}
+.metrics-table tbody td:first-child{text-align:left;font-weight:500;color:var(--fg)}
+.row-group td{background:var(--bg2);font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--fg3);padding:5px 10px}
+.concept-box{background:var(--card-bg);border:1px solid var(--rule);border-radius:6px;
+  padding:14px 16px;box-shadow:var(--shadow);margin-bottom:20px}
+.concept-box .concept-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:10px}
+.concept-row{display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1px solid var(--rule);padding:7px 0;font-size:12px}
+.concept-row:last-child{border-bottom:none}
+.concept-row span:first-child{color:var(--fg2);font-weight:500}
+.concept-row span:last-child{color:var(--fg);font-weight:600;text-align:right}
+.val-box{background:var(--accent);border-radius:6px;padding:18px 20px;color:#fff;margin-bottom:20px}
+.val-box-label{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.val-box-rec{display:inline-block;background:rgba(255,255,255,.18);border-radius:4px;
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 10px;margin-bottom:10px}
+.val-box-body{font-size:13px;line-height:1.6;opacity:.92;margin-bottom:14px}
+.val-box-params{display:flex;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+.val-param{display:flex;flex-direction:column;gap:2px}
+.val-param-label{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.val-param-val{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.disclaimer{font-size:10px;line-height:1.55;color:var(--fg3);border-top:1px solid var(--rule);padding-top:14px;margin-top:24px}
+@media(min-width:560px){.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
+</style>
+
+<div class="page">
+
+  <div class="header-band">
+    <div class="header-left">
+      <span class="logo-pill">Simulador · QuickNote</span>
+      <span class="doc-type">Renta Variable</span>
+    </div>
+    <div class="header-date">28 de noviembre de 2026</div>
+  </div>
+
+  <div class="eyebrow">ALUA · Aluar Aluminio Argentino · BCBA</div>
+  <h1 class="headline">Exportadora pura: el aluminio y el dólar mueven el resultado</h1>
+  <div class="author-line">Resultados Q1 EJ27 (jul–sep 2026) · <span>Fuentes: Informe trimestral Aluar · Bloomberg Línea</span></div>
+
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-label">Ventas netas</div>
+      <div class="kpi-val up">$806.684M</div>
+      <div class="kpi-sub">+19,7% a/a</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Resultado operativo</div>
+      <div class="kpi-val up">$199.989M</div>
+      <div class="kpi-sub">6× vs año anterior</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Utilidad neta</div>
+      <div class="kpi-val up">$138.999M</div>
+      <div class="kpi-sub">vs pérdida $10.409M</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Exportaciones</div>
+      <div class="kpi-val up">83%</div>
+      <div class="kpi-sub">de ventas totales</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">LME Aluminio</div>
+      <div class="kpi-val neutral">~US$2.500/t</div>
+      <div class="kpi-sub">precio referencia</div>
+    </div>
+  </div>
+
+  <p class="body-text">
+    Aluar reportó un trimestre de <strong>recuperación excepcional</strong>. Las ventas netas crecieron 19,7% interanual hasta $806.684 millones, con el resultado operativo multiplicándose por seis respecto al período anterior ($33.250M → $199.989M). La utilidad neta pasó de una pérdida de $10.409 millones a una ganancia de $138.999 millones, una reversión que ilustra el impacto del <em>ciclo de precios de commodities</em>.
+  </p>
+  <p class="body-text">
+    El motor del negocio es claro: Aluar vende el 83% de su producción de aluminio primario al exterior. Las <strong>exportaciones de aluminio</strong> totalizaron $670.900 millones (+27,6% a/a), convirtiendo a la empresa en una de las principales exportadoras industriales del país. Este perfil exportador implica que sus resultados dependen directamente del <em>precio del aluminio en el London Metal Exchange (LME)</em> y del tipo de cambio vigente — dos variables que el inversor debe monitorear como indicadores adelantados.
+  </p>
+  <p class="body-text">
+    El <strong>efecto estacional</strong> es relevante en Aluar: el verano austral incrementa la demanda eléctrica y puede afectar costos de producción. Para un estudiante de finanzas, este caso ilustra perfectamente cómo una empresa puede pasar de pérdida a ganancia significativa en un solo año, impulsada por variables exógenas (precio del commodity y dólar) más que por cambios operativos propios.
+  </p>
+
+  <hr class="rule">
+
+  <div class="two-col">
+    <div>
+      <div class="section-label">Estado de resultados resumido</div>
+      <div class="metrics-wrap">
+        <table class="metrics-table">
+          <thead>
+            <tr><th>Ítem</th><th>Q1 EJ27</th><th>Q1 EJ26</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-group"><td colspan="3">Resultados ($ millones)</td></tr>
+            <tr><td>Ventas netas</td><td class="up">806.684</td><td>673.892</td></tr>
+            <tr><td>Resultado operativo</td><td class="up">199.989</td><td>33.250</td></tr>
+            <tr><td>Utilidad neta</td><td class="up">138.999</td><td class="down">(10.409)</td></tr>
+            <tr class="row-group"><td colspan="3">Exportaciones</td></tr>
+            <tr><td>Exportaciones aluminio</td><td class="up">670.900</td><td>525.692</td></tr>
+            <tr><td>% sobre ventas</td><td>83%</td><td>78%</td></tr>
+            <tr><td>Variación a/a</td><td class="up">+27,6%</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:10px;color:var(--fg3);margin-top:4px">Fuente: Informe Q1 EJ27 Aluar Aluminio Argentino.</p>
+    </div>
+
+    <div>
+      <div class="section-label">Concepto clave: Exportadora de Commodity</div>
+      <div class="concept-box">
+        <div class="concept-title">Marco pedagógico — Commodity Industrial</div>
+        <div class="concept-row">
+          <span>Precio LME aluminio</span>
+          <span>~US$2.500/t (referencia global)</span>
+        </div>
+        <div class="concept-row">
+          <span>Efecto tipo de cambio</span>
+          <span>ARS débil = mayores ventas en $</span>
+        </div>
+        <div class="concept-row">
+          <span>Apalancamiento operativo</span>
+          <span>Costos fijos altos → utilidad amplificada</span>
+        </div>
+        <div class="concept-row">
+          <span>Efecto estacional</span>
+          <span>Demanda eléctrica afecta costos</span>
+        </div>
+        <div class="concept-row">
+          <span>Riesgo commodity</span>
+          <span>Si LME baja, margen se comprime</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="val-box">
+    <div class="val-box-label">Perspectiva — Concepto pedagógico</div>
+    <div class="val-box-rec">Exportadora pura — sensibilidad a LME y tipo de cambio</div>
+    <div class="val-box-body">
+      Aluar es un caso de manual para entender las empresas exportadoras de commodities. Su rentabilidad depende más del precio del aluminio en Londres y del valor del peso que de sus decisiones operativas locales. Cuando el LME sube y/o el tipo de cambio se deprecia, el resultado se dispara — como ocurrió en este trimestre, donde la utilidad pasó de pérdida a $138.999 millones. El riesgo inverso también es simétrico: una caída del aluminio o una apreciación cambiaria pueden revertir rápidamente el cuadro. Es una empresa para inversores que tienen una visión sobre el ciclo del aluminio y/o el tipo de cambio argentino.
+    </div>
+    <div class="val-box-params">
+      <div class="val-param"><span class="val-param-label">Ventas</span><span class="val-param-val">$806.684M</span></div>
+      <div class="val-param"><span class="val-param-label">Var. a/a</span><span class="val-param-val">+19,7%</span></div>
+      <div class="val-param"><span class="val-param-label">Export. / Ventas</span><span class="val-param-val">83%</span></div>
+      <div class="val-param"><span class="val-param-label">Utilidad neta</span><span class="val-param-val">$138.999M</span></div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    Este QuickNote es material educativo elaborado con datos públicos para el Simulador de Cartera FCE-UNICEN. No constituye asesoramiento de inversión. Fuentes: Informe trimestral Q1 EJ27 Aluar Aluminio Argentino · Bloomberg Línea (nov 2026). LME aluminio: precio referencial público.
+  </div>
+
+</div>

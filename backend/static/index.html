@@ -917,6 +917,8 @@ function Operar({ token, perfil }) {
   const [tabInstrumento, setTabInstrumento] = useState("operar");
   const [ratiosFundamentales, setRatiosFundamentales] = useState(null);
   const [ratiosLoading, setRatiosLoading] = useState(false);
+  const [quicknoteHtml, setQuicknoteHtml] = useState(null);
+  const [quicknoteLoading, setQuicknoteLoading] = useState(false);
   const chartRef = useRef(null);
   const chartInstanceRef = useRef(null);
   const chartZoomRef = useRef(null);
@@ -1211,6 +1213,43 @@ function Operar({ token, perfil }) {
     };
   }, [chartZoom, historial, periodo, indicadores]);
 
+  // Mapa ticker → archivo QuickNote en /static/quicknotes/
+  const QUICKNOTE_MAP = {
+    "GGAL":    "quicknote-ggal.html",
+    "YPF":     "quicknote-ypf.html",
+    "ALUA":    "quicknote-alua.html",
+    "TXAR":    "quicknote-txar.html",
+    "LOMA":    "quicknote-loma.html",
+    "GD30":    "quicknote-gd30.html",
+    "AL30":    "quicknote-gd30.html",
+    "AL35":    "quicknote-gd30.html",
+    "TX26":    "quicknote-cer.html",
+    "T2X5":    "quicknote-cer.html",
+    "TZV27":   "quicknote-dl.html",
+    "BONCAP":  "quicknote-lecap.html",
+    "LECAP":   "quicknote-lecap.html",
+    "FCICONV": "quicknote-fci.html",
+    "FCIMOD":  "quicknote-fci.html",
+    "FCIAGR":  "quicknote-fci.html",
+  };
+
+  async function cargarQuicknote(ticker) {
+    const archivo = QUICKNOTE_MAP[ticker];
+    if (!archivo) { setQuicknoteHtml(null); return; }
+    setQuicknoteLoading(true);
+    setQuicknoteHtml(null);
+    try {
+      const r = await fetch(`/static/quicknotes/${archivo}`);
+      if (!r.ok) throw new Error("no encontrado");
+      const html = await r.text();
+      setQuicknoteHtml(html);
+    } catch {
+      setQuicknoteHtml("<div style='padding:24px;color:#6b7280;font-size:13px;text-align:center'><div style='font-size:28px;margin-bottom:12px'>📄</div>QuickNote no disponible para este instrumento.</div>");
+    } finally {
+      setQuicknoteLoading(false);
+    }
+  }
+
   async function cargarRatios(instrId) {
     setRatiosLoading(true);
     setRatiosFundamentales(null);
@@ -1300,7 +1339,7 @@ function Operar({ token, perfil }) {
               <tr
                 key={i.id}
                 className={`fila-instrumento ${seleccionado?.id === i.id ? "selected" : ""}`}
-                onClick={() => { setSeleccionado(i); setCantidad(""); setError(""); setPreview(null); }}
+                onClick={() => { setSeleccionado(i); setCantidad(""); setError(""); setPreview(null); setTabInstrumento("operar"); setRatiosFundamentales(null); setQuicknoteHtml(null); setQuicknoteLoading(false); }}
               >
                 <td><b>{i.ticker}</b></td>
                 <td style={{ color: "var(--gris)" }}>{i.nombre}</td>
@@ -1338,7 +1377,7 @@ function Operar({ token, perfil }) {
         }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ fontWeight: 700, fontSize: 15 }}>Orden — {seleccionado.ticker}</div>
-            <button onClick={() => { setSeleccionado(null); setCantidad(""); setError(""); setPreview(null); setTabInstrumento("operar"); setRatiosFundamentales(null); }}
+            <button onClick={() => { setSeleccionado(null); setCantidad(""); setError(""); setPreview(null); setTabInstrumento("operar"); setRatiosFundamentales(null); setQuicknoteHtml(null); setQuicknoteLoading(false); }}
               style={{ background: "none", border: "none", cursor: "pointer", fontSize: 18, color: "var(--gris)", lineHeight: 1 }}>✕</button>
           </div>
           <div style={{ fontSize: 13, color: "var(--gris)" }}>{seleccionado.nombre}</div>
@@ -1348,10 +1387,11 @@ function Operar({ token, perfil }) {
 
           {/* Tabs Operar / Fundamentos */}
           <div style={{ display: "flex", gap: 0, borderBottom: "1.5px solid #e5e7eb" }}>
-            {[{ key: "operar", label: "Operar" }, { key: "fundamentos", label: "Fundamentos" }].map(({ key, label }) => (
+            {[{ key: "operar", label: "Operar" }, { key: "fundamentos", label: "Fundamentos" }, { key: "quicknote", label: "📊 QuickNote" }].map(({ key, label }) => (
               <button key={key} onClick={() => {
                 setTabInstrumento(key);
                 if (key === "fundamentos" && !ratiosFundamentales && !ratiosLoading) cargarRatios(seleccionado.id);
+                if (key === "quicknote" && !quicknoteHtml && !quicknoteLoading) cargarQuicknote(seleccionado.ticker);
               }} style={{
                 padding: "6px 14px",
                 fontSize: 12,
@@ -1585,6 +1625,32 @@ function Operar({ token, perfil }) {
               {!ratiosLoading && !ratiosFundamentales && (
                 <div style={{ textAlign: "center", padding: "20px 0" }}>
                   <button className="btn btn-outline" style={{ fontSize: 12 }} onClick={() => cargarRatios(seleccionado.id)}>Cargar fundamentos</button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB: QuickNote */}
+          {tabInstrumento === "quicknote" && (
+            <div style={{ marginTop: 8 }}>
+              {quicknoteLoading && (
+                <div style={{ padding: "32px 0", textAlign: "center", color: "var(--gris)", fontSize: 13 }}>
+                  <span className="spinner" /> Cargando QuickNote...
+                </div>
+              )}
+              {!quicknoteLoading && quicknoteHtml && (
+                <iframe
+                  srcDoc={quicknoteHtml}
+                  style={{ width: "100%", height: 540, border: "none", borderRadius: 8, display: "block" }}
+                  title={`QuickNote ${seleccionado.ticker}`}
+                  sandbox="allow-scripts allow-same-origin"
+                />
+              )}
+              {!quicknoteLoading && !quicknoteHtml && (
+                <div style={{ padding: "32px 0", textAlign: "center", color: "var(--gris)", fontSize: 13 }}>
+                  <div style={{ fontSize: 28, marginBottom: 10 }}>📄</div>
+                  <div>QuickNote no disponible para <b>{seleccionado.ticker}</b></div>
+                  <div style={{ fontSize: 11, marginTop: 6 }}>El docente puede agregar análisis desde el panel de administración.</div>
                 </div>
               )}
             </div>

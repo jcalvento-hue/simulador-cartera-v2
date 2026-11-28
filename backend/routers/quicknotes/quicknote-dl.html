@@ -1,0 +1,189 @@
+<title>TZV27 · QuickNote Dollar-Linked</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+
+<style>
+:root {
+  --bg:#faf9f6;--bg2:#f0ede6;--fg:#1a1814;--fg2:#4a4740;--fg3:#8a8680;
+  --accent:#1a3a7a;--accent2:#c8402a;--rule:#d8d4cc;--green:#1a6640;--red:#c8402a;
+  --amber:#8a6010;--card-bg:#ffffff;--shadow:0 1px 3px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.05);
+  --ff-head:'Playfair Display',Georgia,serif;--ff-body:'Inter',system-ui,sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15140f;--bg2:#1e1c16;--fg:#f0ede6;--fg2:#b0ac9e;--fg3:#706c60;
+  --accent:#4a7fd4;--accent2:#e06040;--rule:#2e2c24;--green:#3a9960;--red:#e06040;
+  --amber:#c89040;--card-bg:#1e1c16;color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#15140f;--bg2:#1e1c16;--fg:#f0ede6;--fg2:#b0ac9e;--fg3:#706c60;
+  --accent:#4a7fd4;--accent2:#e06040;--rule:#2e2c24;--green:#3a9960;--red:#e06040;
+  --amber:#c89040;--card-bg:#1e1c16;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--ff-body);font-size:14px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0;}
+.page{max-width:720px;margin:0 auto;padding-block:28px 48px}
+.header-band{border-bottom:1.5px solid var(--rule);padding-bottom:10px;margin-bottom:10px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.header-left{display:flex;align-items:center;gap:10px}
+.logo-pill{background:var(--accent);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:3px;flex-shrink:0}
+.doc-type{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.header-date{font-size:11px;color:var(--fg3);text-align:right;flex-shrink:0}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.headline{font-family:var(--ff-head);font-size:clamp(22px,4.5vw,32px);font-weight:800;line-height:1.18;color:var(--fg);text-wrap:balance;margin-bottom:10px}
+.author-line{font-size:11.5px;color:var(--fg3);margin-bottom:20px}
+.author-line span{color:var(--fg2);font-weight:500}
+.rule{border:none;border-top:1.5px solid var(--rule);margin-block:20px}
+.body-text{font-size:13.5px;line-height:1.72;color:var(--fg2);margin-bottom:14px}
+.body-text strong{color:var(--fg);font-weight:600}
+.body-text em{font-style:normal;color:var(--accent2);font-weight:600}
+.section-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px}
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:20px}
+.kpi-card{background:var(--card-bg);border:1px solid var(--rule);border-radius:6px;padding:12px 12px 10px;box-shadow:var(--shadow)}
+.kpi-label{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px}
+.kpi-val{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.kpi-sub{font-size:10px;color:var(--fg3);margin-top:3px}
+.up{color:var(--green)}.down{color:var(--red)}.neutral{color:var(--fg3)}.amber{color:var(--amber)}
+.metrics-wrap{overflow-x:auto;margin-bottom:6px}
+.metrics-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;min-width:380px}
+.metrics-table thead th{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--fg3);border-bottom:1.5px solid var(--rule);padding:6px 10px 7px;text-align:right;white-space:nowrap}
+.metrics-table thead th:first-child{text-align:left}
+.metrics-table tbody tr{border-bottom:1px solid var(--rule)}
+.metrics-table tbody tr:last-child{border-bottom:none}
+.metrics-table tbody td{padding:7px 10px;text-align:right;color:var(--fg2)}
+.metrics-table tbody td:first-child{text-align:left;font-weight:500;color:var(--fg)}
+.val-box{background:var(--accent);border-radius:6px;padding:18px 20px;color:#fff;margin-bottom:20px}
+.val-box-label{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.val-box-rec{display:inline-block;background:rgba(255,255,255,.18);border-radius:4px;
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;margin-bottom:10px}
+.val-box-body{font-size:13px;line-height:1.6;opacity:.92;margin-bottom:14px}
+.val-box-params{display:flex;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+.val-param{display:flex;flex-direction:column;gap:2px}
+.val-param-label{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.val-param-val{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.disclaimer{font-size:10px;line-height:1.55;color:var(--fg3);border-top:1px solid var(--rule);padding-top:14px;margin-top:24px}
+</style>
+
+<div class="page">
+
+  <div class="header-band">
+    <div class="header-left">
+      <span class="logo-pill">Simulador · QuickNote</span>
+      <span class="doc-type">Renta Fija</span>
+    </div>
+    <div class="header-date">28 de noviembre de 2026</div>
+  </div>
+
+  <div class="eyebrow">TZV27 · Bono Dollar-Linked Junio 2027 · Cobertura Cambiaria en Pesos</div>
+  <h1 class="headline">Cobertura sin dólares: el dollar-linked captura la devaluación sin salir de pesos</h1>
+  <div class="author-line">Datos al 17 de octubre de 2026 · <span>Fuentes: Bloomberg · IAMC · Relevamiento de Expectativas del BCRA</span></div>
+
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-label">TIR (TZV27)</div>
+      <div class="kpi-val amber">Dev. +2,3%</div>
+      <div class="kpi-sub">anual</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Dev. implícita</div>
+      <div class="kpi-val down">24,8%</div>
+      <div class="kpi-sub">mercado a jun-2027</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Dev. esperada</div>
+      <div class="kpi-val neutral">26,9%</div>
+      <div class="kpi-sub">prom. consultoras</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Dev. top 10</div>
+      <div class="kpi-val neutral">23,9%</div>
+      <div class="kpi-sub">consultoras top</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Tasa fija ref.</div>
+      <div class="kpi-val neutral">27,7%</div>
+      <div class="kpi-sub">T30J7 · anual</div>
+    </div>
+  </div>
+
+  <p class="body-text">
+    Un bono <strong>dollar-linked</strong> está nominado en pesos pero su capital ajusta por el tipo de cambio oficial, replicando el retorno de tener dólares sin necesidad de acceder al mercado de divisas. El <em>TZV27</em> vence en junio de 2027 y ofrece una TIR de devaluación + 2,3% anual: si el peso se devalúa 25%, el inversor obtiene aproximadamente 27,3% en pesos. Este instrumento es ideal para quienes quieren <strong>cobertura cambiaria</strong> pero operan en pesos.
+  </p>
+  <p class="body-text">
+    El concepto clave es el <strong>basis</strong>: la diferencia entre la devaluación implícita en el precio del bono (24,8% anual) y la devaluación esperada por analistas (26,9% promedio consultoras, 23,9% top 10). Cuando el basis es negativo (mercado espera menos devaluación que las consultoras), el dollar-linked está "caro" como cobertura; cuando es positivo, resulta barato. En octubre 2026 el mercado mostraba <em>bajo apetito por cobertura cambiaria</em>, reflejando confianza en el crawling peg de Caputo.
+  </p>
+  <p class="body-text">
+    La comparación central para el inversor es siempre contra la <strong>tasa fija</strong>: el T30J7 (jun-2027) rinde 27,7% anual. Si la devaluación real supera ese umbral, el dollar-linked gana; si queda debajo, pierde. Con devaluación implícita de 24,8%, el mercado está apostando a que el dólar oficial sube menos que la tasa fija: carry trade vigente.
+  </p>
+
+  <hr class="rule">
+  <div class="section-label">Conceptos clave</div>
+  <div class="metrics-wrap">
+    <table class="metrics-table">
+      <thead>
+        <tr>
+          <th>Término</th>
+          <th>Definición breve</th>
+          <th>Valor actual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Dollar-linked</td>
+          <td style="text-align:left;color:var(--fg2)">Bono en pesos cuyo capital ajusta por el tipo de cambio oficial</td>
+          <td>TZV27 (venc. jun-2027)</td>
+        </tr>
+        <tr>
+          <td>Devaluación implícita</td>
+          <td style="text-align:left;color:var(--fg2)">Devaluación anual que el mercado descuenta en el precio del bono</td>
+          <td>24,8% anual</td>
+        </tr>
+        <tr>
+          <td>Basis</td>
+          <td style="text-align:left;color:var(--fg2)">Diferencia entre dev. implícita (mercado) y dev. esperada (consultoras)</td>
+          <td>−2,1% (dev. implícita &lt; esperada)</td>
+        </tr>
+        <tr>
+          <td>Carry trade</td>
+          <td style="text-align:left;color:var(--fg2)">Estrategia de tomar deuda en USD barato e invertir en pesos a mayor tasa</td>
+          <td>Tasa fija 27,7% vs dev. 24,8%</td>
+        </tr>
+        <tr>
+          <td>Crawling peg</td>
+          <td style="text-align:left;color:var(--fg2)">Política de devaluación gradual y predecible del tipo de cambio oficial</td>
+          <td>Banda vigente (Caputo)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="rule">
+
+  <div class="val-box">
+    <div class="val-box-label">Perspectiva pedagógica</div>
+    <div class="val-box-rec">Cobertura cambiaria · carry trade</div>
+    <div class="val-box-body">
+      El TZV27 enseña cómo extraer las expectativas de devaluación del mercado a partir de precios de bonos, y cómo comparar cobertura cambiaria vs. carry en pesos. El "precio de la cobertura" es el basis: hoy, cubrirse contra devaluación cuesta renunciar al diferencial entre tasa fija (27,7%) y dev. implícita (24,8%). Con bajo apetito por cobertura en el mercado, el instrumento cotiza sin prima: quien crea que el BCRA devaluará más de 24,8% tiene un punto de entrada atractivo.
+    </div>
+    <div class="val-box-params">
+      <div class="val-param">
+        <div class="val-param-label">TIR</div>
+        <div class="val-param-val">Dev.+2,3%</div>
+      </div>
+      <div class="val-param">
+        <div class="val-param-label">Dev. implícita</div>
+        <div class="val-param-val">24,8% a/a</div>
+      </div>
+      <div class="val-param">
+        <div class="val-param-label">Vs tasa fija</div>
+        <div class="val-param-val">−2,9 pp</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Solo con fines educativos.</strong> Este QuickNote es material de apoyo para el Simulador de Cartera FCE-UNICEN y no constituye asesoramiento financiero ni recomendación de inversión. Los precios y tasas son de mercado secundario y varían continuamente. La cobertura dollar-linked es efectiva solo contra el tipo de cambio oficial; no cubre depreciación del dólar libre ni cambios en la política cambiaria. Consultá a un asesor financiero habilitado antes de tomar decisiones de inversión.
+  </div>
+
+</div>

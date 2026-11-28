@@ -1,0 +1,236 @@
+<title>LOMA · QuickNote</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+
+<style>
+:root {
+  --bg:      #faf9f6;
+  --bg2:     #f0ede6;
+  --fg:      #1a1814;
+  --fg2:     #4a4740;
+  --fg3:     #8a8680;
+  --accent:  #1a3a7a;
+  --accent2: #c8402a;
+  --rule:    #d8d4cc;
+  --green:   #1a6640;
+  --red:     #c8402a;
+  --amber:   #8a6010;
+  --card-bg: #ffffff;
+  --shadow:  0 1px 3px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.05);
+  --ff-head: 'Playfair Display', Georgia, serif;
+  --ff-body: 'Inter', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:     #15140f; --bg2:    #1e1c16; --fg:     #f0ede6;
+    --fg2:    #b0ac9e; --fg3:    #706c60; --accent: #4a7fd4;
+    --accent2:#e06040; --rule:   #2e2c24; --green:  #3a9960;
+    --red:    #e06040; --amber:  #c89040; --card-bg:#1e1c16;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:     #15140f; --bg2:    #1e1c16; --fg:     #f0ede6;
+  --fg2:    #b0ac9e; --fg3:    #706c60; --accent: #4a7fd4;
+  --accent2:#e06040; --rule:   #2e2c24; --green:  #3a9960;
+  --red:    #e06040; --amber:  #c89040; --card-bg:#1e1c16;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--ff-body);
+  font-size:14px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0;
+}
+.page{max-width:720px;margin:0 auto;padding-block:28px 48px}
+.header-band{
+  border-bottom:1.5px solid var(--rule);padding-bottom:10px;margin-bottom:10px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.header-left{display:flex;align-items:center;gap:10px}
+.logo-pill{background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+  letter-spacing:.08em;padding:3px 8px;border-radius:3px;flex-shrink:0}
+.doc-type{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.header-date{font-size:11px;color:var(--fg3);text-align:right;flex-shrink:0}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.headline{font-family:var(--ff-head);font-size:clamp(22px,4.5vw,32px);font-weight:800;
+  line-height:1.18;color:var(--fg);text-wrap:balance;margin-bottom:10px}
+.author-line{font-size:11.5px;color:var(--fg3);margin-bottom:20px}
+.author-line span{color:var(--fg2);font-weight:500}
+.rule{border:none;border-top:1.5px solid var(--rule);margin-block:20px}
+.body-text{font-size:13.5px;line-height:1.72;color:var(--fg2);margin-bottom:14px}
+.body-text strong{color:var(--fg);font-weight:600}
+.body-text em{font-style:normal;color:var(--accent2);font-weight:600}
+.section-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px}
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:20px}
+.kpi-card{background:var(--card-bg);border:1px solid var(--rule);border-radius:6px;
+  padding:12px 12px 10px;box-shadow:var(--shadow)}
+.kpi-label{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px}
+.kpi-val{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.kpi-sub{font-size:10px;color:var(--fg3);margin-top:3px}
+.up{color:var(--green)}.down{color:var(--red)}.neutral{color:var(--fg3)}.amber{color:var(--amber)}
+.metrics-wrap{overflow-x:auto;margin-bottom:6px}
+.metrics-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;min-width:380px}
+.metrics-table thead th{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--fg3);border-bottom:1.5px solid var(--rule);padding:6px 10px 7px;text-align:right;white-space:nowrap}
+.metrics-table thead th:first-child{text-align:left}
+.metrics-table tbody tr{border-bottom:1px solid var(--rule)}
+.metrics-table tbody tr:last-child{border-bottom:none}
+.metrics-table tbody td{padding:7px 10px;text-align:right;color:var(--fg2)}
+.metrics-table tbody td:first-child{text-align:left;font-weight:500;color:var(--fg)}
+.row-group td{background:var(--bg2);font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--fg3);padding:5px 10px}
+.concept-box{background:var(--card-bg);border:1px solid var(--rule);border-radius:6px;
+  padding:14px 16px;box-shadow:var(--shadow);margin-bottom:20px}
+.concept-box .concept-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:10px}
+.concept-row{display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1px solid var(--rule);padding:7px 0;font-size:12px}
+.concept-row:last-child{border-bottom:none}
+.concept-row span:first-child{color:var(--fg2);font-weight:500}
+.concept-row span:last-child{color:var(--fg);font-weight:600;text-align:right}
+.val-box{background:var(--accent);border-radius:6px;padding:18px 20px;color:#fff;margin-bottom:20px}
+.val-box-label{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.val-box-rec{display:inline-block;background:rgba(255,255,255,.18);border-radius:4px;
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 10px;margin-bottom:10px}
+.val-box-body{font-size:13px;line-height:1.6;opacity:.92;margin-bottom:14px}
+.val-box-params{display:flex;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+.val-param{display:flex;flex-direction:column;gap:2px}
+.val-param-label{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.val-param-val{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.disclaimer{font-size:10px;line-height:1.55;color:var(--fg3);border-top:1px solid var(--rule);padding-top:14px;margin-top:24px}
+@media(min-width:560px){.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
+</style>
+
+<div class="page">
+
+  <div class="header-band">
+    <div class="header-left">
+      <span class="logo-pill">Simulador · QuickNote</span>
+      <span class="doc-type">Renta Variable</span>
+    </div>
+    <div class="header-date">28 de noviembre de 2026</div>
+  </div>
+
+  <div class="eyebrow">LOMA · Loma Negra Cía. Industrial · BCBA / NASDAQ</div>
+  <h1 class="headline">El cemento vuelve a ser negocio: Loma Negra regresa a la ganancia en Q3</h1>
+  <div class="author-line">Resultados Q3 2026 · <span>Fuentes: Press Release Loma Negra Q3 2026 · Bloomberg Línea</span></div>
+
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-label">Ingresos Q3</div>
+      <div class="kpi-val neutral">US$177M</div>
+      <div class="kpi-sub">+14,9% a/a en USD</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">EBITDA ajustado</div>
+      <div class="kpi-val up">US$42M</div>
+      <div class="kpi-sub">margen 20,1%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Utilidad neta</div>
+      <div class="kpi-val up">US$23M</div>
+      <div class="kpi-sub">vs pérdida Q3 2025</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Deuda neta/EBITDA</div>
+      <div class="kpi-val up">1,0x</div>
+      <div class="kpi-sub">↓ desde 1,49x año anterior</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Despachos Q3</div>
+      <div class="kpi-val amber">1,28Mt</div>
+      <div class="kpi-sub">−6,3% a/a</div>
+    </div>
+  </div>
+
+  <p class="body-text">
+    Loma Negra volvió a la rentabilidad en el tercer trimestre de 2026. La <strong>utilidad neta fue de US$23 millones</strong> (Ps.14.482 millones), en contraste con la pérdida de Ps.11.451 millones registrada en Q3 2025. El EBITDA ajustado de US$42 millones refleja un margen del 20,1%, mostrando que la estructura de costos de la compañía puede generar rentabilidad incluso con volúmenes menores.
+  </p>
+  <p class="body-text">
+    La aparente paradoja del trimestre: los <strong>despachos de cemento cayeron 6,3%</strong> interanual (1,28 millones de toneladas), pero los ingresos en dólares crecieron 14,9%. El diferencial se explica por la <em>recuperación del precio real del cemento</em> y el efecto del tipo de cambio. Este desfase entre volumen y facturación es típico de las empresas de materiales de construcción en Argentina, donde los ajustes de precios suelen preceder a la recuperación de la demanda.
+  </p>
+  <p class="body-text">
+    En cuanto al <strong>apalancamiento financiero</strong>, la compañía mejoró significativamente: la relación deuda neta/EBITDA cayó a 1,0x desde 1,49x del año anterior. El 22 de octubre de 2026, Loma Negra emitió la <em>ON Clase 7</em> por US$150 millones a una tasa del 6,25% a 36 meses, confirmando el acceso al mercado de capitales a costos razonables. Este tipo de instrumentos (Obligaciones Negociables) es una herramienta clave de financiamiento corporativo en el mercado local.
+  </p>
+
+  <hr class="rule">
+
+  <div class="two-col">
+    <div>
+      <div class="section-label">Resultados Q3 2026</div>
+      <div class="metrics-wrap">
+        <table class="metrics-table">
+          <thead>
+            <tr><th>Ítem</th><th>Q3 2026</th><th>Q3 2025</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-group"><td colspan="3">Financiero (USD millones)</td></tr>
+            <tr><td>Ingresos netos</td><td class="up">177</td><td>154</td></tr>
+            <tr><td>EBITDA ajustado</td><td class="up">42</td><td>36</td></tr>
+            <tr><td>Margen EBITDA</td><td class="up">20,1%</td><td>23,4%</td></tr>
+            <tr><td>Utilidad neta</td><td class="up">23</td><td class="down">(8)</td></tr>
+            <tr class="row-group"><td colspan="3">Operativo</td></tr>
+            <tr><td>Despachos cemento</td><td class="down">1,28Mt</td><td>1,37Mt</td></tr>
+            <tr><td>Var. despachos a/a</td><td class="down">−6,3%</td><td>—</td></tr>
+            <tr class="row-group"><td colspan="3">Deuda</td></tr>
+            <tr><td>Deuda neta / EBITDA</td><td class="up">1,0x</td><td class="down">1,49x</td></tr>
+            <tr><td>ON Clase 7 emitida</td><td>US$150M · 6,25%</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:10px;color:var(--fg3);margin-top:4px">Fuente: Press Release Q3 2026 Loma Negra. Los datos en pesos son: Ingresos Ps.270.107M, EBITDA Ps.54.189M, Util. neta Ps.14.482M.</p>
+    </div>
+
+    <div>
+      <div class="section-label">Concepto clave: Proxy Construcción</div>
+      <div class="concept-box">
+        <div class="concept-title">Marco pedagógico — Materiales de Construcción</div>
+        <div class="concept-row">
+          <span>Empresa doméstica</span>
+          <span>Vende 100% en el mercado local</span>
+        </div>
+        <div class="concept-row">
+          <span>Proxy construcción</span>
+          <span>Volumen = barómetro de la obra</span>
+        </div>
+        <div class="concept-row">
+          <span>Precio vs volumen</span>
+          <span>Precio sube antes que la demanda</span>
+        </div>
+        <div class="concept-row">
+          <span>Deuda neta/EBITDA</span>
+          <span>Años para repagar deuda (1,0x = sano)</span>
+        </div>
+        <div class="concept-row">
+          <span>ON corporativa</span>
+          <span>Bono privado emitido por la empresa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="val-box">
+    <div class="val-box-label">Perspectiva — Concepto pedagógico</div>
+    <div class="val-box-rec">Cíclica doméstica — proxy de construcción e infraestructura</div>
+    <div class="val-box-body">
+      Loma Negra es el caso por excelencia de empresa vinculada al ciclo económico local: si la construcción y la obra pública se reactivan, sus volúmenes crecen y el EBITDA se dispara. El trimestre muestra que ya hay recuperación de rentabilidad incluso con volúmenes algo más bajos — señal de que los ajustes de precio hicieron efecto. El desapalancamiento (1,49x → 1,0x) y la emisión de la ON Clase 7 a 6,25% muestran un balance sano y acceso al mercado de capitales. El catalizador de largo plazo: una recuperación sostenida de los despachos de cemento, correlacionada con la inversión en infraestructura y el crédito hipotecario.
+    </div>
+    <div class="val-box-params">
+      <div class="val-param"><span class="val-param-label">EBITDA Q3</span><span class="val-param-val">US$42M</span></div>
+      <div class="val-param"><span class="val-param-label">Margen EBITDA</span><span class="val-param-val">20,1%</span></div>
+      <div class="val-param"><span class="val-param-label">Deuda/EBITDA</span><span class="val-param-val">1,0x</span></div>
+      <div class="val-param"><span class="val-param-label">ON emitida</span><span class="val-param-val">US$150M</span></div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    Este QuickNote es material educativo elaborado con datos públicos para el Simulador de Cartera FCE-UNICEN. No constituye asesoramiento de inversión. Fuentes: Informe de Resultados Q3 2026 Loma Negra Cía. Industrial · Bloomberg Línea (nov 2026).
+  </div>
+
+</div>
